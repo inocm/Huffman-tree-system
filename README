@@ -1,0 +1,16 @@
+## Butura Ion - 324CB
+
+## Descriere generala
+Acest program implementeaza un sistem de procesare si manipulare a unui arbore binar de tip Huffman, construit pe baza unor frecvente asociate cu denumiri (ex. sateliti). Arborele este folosit ulterior pentru diverse operatii, cum ar fi decodificarea unor mesaje, codificarea unor nume si identificarea celui mai apropiat stramos comun. Fiecare functionalitate este tratata separat sub forma unor taskuri individuale, apelate in functie de optiunea data in linia de comanda.
+
+## Task 1 - Construirea arborelui Huffman
+In aceasta etapa se citeste un numar de perechi frecventa-nume din fisierul de intrare. Fiecare pereche este transformata intr-un nod si introdusa intr-un heap minim. Se extrag in mod repetat cele mai mici doua noduri din heap si se creeaza un nod parinte cu frecventa totala. Numele noului nod este obtinut prin concatenarea celor doua nume in ordine lexicografica. La final, arborele rezultat este afisat nivel cu nivel, daca se specifica acest lucru.
+
+## Task 2 - Decodificarea unui mesaj binar
+Se presupune ca a fost deja construit arborele Huffman. Se citesc mai multe siruri binare care reprezinta trasee in arbore, unde 0 inseamna stanga si 1 inseamna dreapta. Pentru fiecare traseu, se parcurge arborele in consecinta si se extrag frunzele atinse (nume complete). La finalul fiecarui traseu, pozitia in arbore se reseteaza la radacina. Rezultatul decodificarii este afisat in fisierul de iesire.
+
+## Task 3 - Codificarea unor nume folosind arborele
+Pornind de la arborele Huffman generat, se citeste o lista de nume pentru care se doreste codificarea. Pentru fiecare nume, se cauta frunza corespunzatoare in arbore si se construieste drumul de la radacina pana la acea frunza. Drumul este exprimat sub forma de sir de biti (0 pentru stanga, 1 pentru dreapta). Daca numele nu este gasit, se afiseaza un mesaj de eroare in `stderr`. Toate codificarile valide sunt scrise in fisierul de iesire.
+
+## Task 4 - Identificarea celui mai apropiat stramos comun
+Dupa construirea arborelui, se citeste o lista de nume frunza din fisierul de intrare. Se determina cel mai apropiat stramos comun (LCA) al acestor frunze in arbore. Daca exista un nod care este stramos comun al tuturor elementelor, se afiseaza numele acestuia. Daca nu exista un nod comun, se afiseaza un mesaj corespunzator. La final se elibereaza memoria alocata listei de nume.

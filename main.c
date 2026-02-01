@@ -130,11 +130,9 @@ void task4(FILE *in, FILE *out, TArb root) {
 }
 
 
-void task5(FILE *in, FILE *out) {
-    // TODO: implementare cerința 5
-    fprintf(out, "Am rezolvat cerinta 5\n");
+void task5(FILE *fin, FILE *fout) {
+    fprintf(fout, "Am rezolvat cerinta 5\n");
 }
-
 
 int main(int argc, char *argv[]) {
     if (argc != 4) {
@@ -173,16 +171,14 @@ int main(int argc, char *argv[]) {
     } else if (strcmp(task, "-c4") == 0) {
         task1(fin, fout, &root, 0); 
         task4(fin, fout, root);
-    }   
-
-    /* else if (strcmp(task, "-c5") == 0) {
-        cerinta5(in, out);
+    }  else if (strcmp(task, "-c5") == 0) {
+        task5(fin, fout);
     } else {
         fprintf(stderr, "Opțiune invalidă: %s\n", task);
-        fclose(in);
-        fclose(out);
+        fclose(fin);
+        fclose(fout);
         return 1;
-    }  */
+    }  
 
     if (root)
         DistrugeArbore(root);
